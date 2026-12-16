@@ -158,7 +158,7 @@
       "author": null,
       "updated": "2026-12-16",
       "reviewed": "2026-12-16",
-      "reading_time": "10 min read",
+      "reading_time": "11 min read",
       "tags": [
         "supporting",
         "onboarding",
@@ -761,6 +761,11 @@
     "sections": 5
   },
   "recentEvents": [
+    {
+      "ts": "2026-12-16",
+      "who": "Distasteful",
+      "what": "docs(supporting): add workstation onboarding and preflight guide"
+    },
     {
       "ts": "2026-10-29",
       "who": "Distasteful",

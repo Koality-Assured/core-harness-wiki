@@ -45,9 +45,9 @@ Use the **Need** column to separate repository-wide baseline prerequisites (`req
 | Tool | Need | Minimum Version | Purpose | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | **CPython** | `required` | `3.11+` (`3.13` recommended) | Repository automation & CLI | Must be a real CPython interpreter, never the Windows Store alias stub. |
-| **PyYAML** | `required` | `6.0+` | Frontmatter & routing validators | Included in `requirements-ci.txt` (`pip install pyyaml`). |
-| **pytest** | `required` | `9.0+` | Unit & regression test suites | Included in `requirements-ci.txt` (`pip install pytest`). |
-| **requests** | `required` | `2.32+` | CI & HTTP integration helpers | Included in `requirements-ci.txt` (`pip install requests`). |
+| **PyYAML** | `required` | `6.0+` | Frontmatter & routing validators | Listed in `requirements-ci.txt` in full router repositories (`pip install pyyaml`). |
+| **pytest** | `required` | `9.0+` | Unit & regression test suites | Listed in `requirements-ci.txt` in full router repositories (`pip install pytest`). |
+| **requests** | `required` | `2.32+` | CI & HTTP integration helpers | Listed in `requirements-ci.txt` in full router repositories (`pip install requests`). |
 | **Node.js** | `required` | `20+` | `@tobilu/qmd`, `npx`, Core Harness Wiki scripts | Ships with `npm` and `npx`. |
 | **qmd** | `required` | Current `@tobilu/qmd` | Local Markdown indexing & search | See [QMD Markdown Discovery Pattern](supporting/qmd-markdown-discovery-pattern). |
 | **Git** | `required` | `2.40+` | Worktrees & branch isolation | Standard vendor installation. |
@@ -55,7 +55,7 @@ Use the **Need** column to separate repository-wide baseline prerequisites (`req
 | **uv** | `required` | `0.4+` | Isolated Python tool environments | Used to install and isolate Headroom; see setup below. |
 | **Headroom** | `required` | `0.35+` | Output compression (`headroom-ai[proxy,mcp]`) | See [Headroom Token Compression Guide](supporting/headroom-token-compression-guide). |
 
-Install shared Python CI dependencies together using:
+In full router repositories (when `requirements-ci.txt` is present at the repository root), install shared Python CI dependencies together using:
 
 ```bash
 python -m pip install -r requirements-ci.txt
@@ -65,8 +65,8 @@ python -m pip install -r requirements-ci.txt
 
 | Tool | Scope | Minimum Version | Purpose | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **Unified Harness CLI (`harness`)** | `cli` | Current | Control plane (`preflight`, `local onboarding`, `status`, `chat`) | Root wrappers (`harness.cmd`, `harness.ps1`, `harness.sh`) fall back to `python scripts/cli/harness.py`. |
-| **cryptography** | `vault` | `44.0+` | Encrypted local secret vault fallback | Included in `requirements-ci.txt`; falls back to OS keyring when absent. |
+| **Unified Harness CLI (`harness`)** | `cli` | Current | Control plane (`preflight`, `local onboarding`, `status`, `chat`) | In full router repositories, root wrappers (`harness.cmd`, `harness.ps1`, `harness.sh`) fall back to `python scripts/cli/harness.py`. |
+| **cryptography** | `vault` | `44.0+` | Encrypted local secret vault fallback | Listed in `requirements-ci.txt` in full router repositories; falls back to OS keyring when absent. |
 | **rich**, `prompt_toolkit` | `cli-tui` | Current | Interactive `harness chat` TUI & completion | Falls back to plain text when absent. |
 | **Web distillation stack** (`trafilatura`, `readability-lxml`, `markdownify`, `httpx`) | `research` | Current | Local HTML distillation & prompt-injection defense | Add `httpx[http2]` when HTTP/2 is required. |
 | **GitHub CLI (`gh`)** | `github` | Current | Auth, PR creation, & PR merge checks | Used by [Worktree Isolation CLI Tooling](supporting/worktree-isolation-cli-tooling). |
@@ -170,7 +170,7 @@ These platform issues fail silently or break scripts if omitted during onboardin
 | **QMD index permissions vs missing index** | Always run QMD preflight before setup. A present-but-inaccessible index indicates a sandbox or permissions boundary, not a reason to delete or rebuild the index. |
 | **Headroom bind address & extras** | Bind strictly to `127.0.0.1`; never pass `--host 0.0.0.0`. Install `headroom-ai[proxy,mcp]`, never `[all]`. |
 | **Cloud & LLM credentials** | Never commit or store static API keys in configuration files. Use AWS SSO (`aws configure sso`), GCP ADC (`gcloud auth application-default login`), Azure Entra (`az login`), and OS keyring / ephemeral environment variables. |
-| **Security scanner wrappers** | Invoke repository wrapper scripts (such as `python scripts/results/run_noir_scan.py`) rather than raw `noir` with ad-hoc `--ai-provider` or `--ai-model` flags. |
+| **Security scanner wrappers** | In full router repositories (when present), invoke repository wrapper scripts (such as `python scripts/results/run_noir_scan.py`) rather than raw `noir` with ad-hoc `--ai-provider` or `--ai-model` flags. |
 | **User operational memory** | Store per-user recovery notes under `ai-tooling/memory/user/<git-identity>/` using a stable lowercase handle or identifier. |
 | **Windows Smart App Control (SAC)** | Unsigned binaries may be blocked at launch. Run a read-only Code Integrity / SAC preflight before assuming a PATH failure; never disable SAC—recover with a signed vendor build or host-bundled runtime. |
 | **IDE ignore files vs worktrees** | Do not list `scratch/worktrees/` in `.cursorignore` (which blocks agent file tools inside active worktrees). Use `.gitignore` and indexing-only ignore files so worktrees stay excluded from embeddings while remaining writable. |
@@ -201,11 +201,11 @@ python scripts/cli/harness.py local onboarding --approve
 
 ### Local AI Gateway (Optional)
 
-When using Maxim Bifrost as a local unified gateway on `127.0.0.1:8080` with automatic provider fallback:
+When using Maxim Bifrost as a local unified gateway on `127.0.0.1:8080` with automatic provider fallback (in full router repositories that include `supporting/bifrost/`):
 
 - **Native binary**: `npx @maximhq/bifrost install`
-- **Gateway lifecycle**: `python supporting/bifrost/bifrost_manager.py {status|health|validate-config|start|stop}`
-- **Containerized setup**: `docker compose -f supporting/bifrost/docker-compose.yml up -d`
+- **Gateway lifecycle** (when `supporting/bifrost/bifrost_manager.py` is present): `python supporting/bifrost/bifrost_manager.py {status|health|validate-config|start|stop}`
+- **Containerized setup** (when `supporting/bifrost/docker-compose.yml` is present): `docker compose -f supporting/bifrost/docker-compose.yml up -d`
 - **Secret auto-discovery**: Interactive `harness chat` sessions probe host environment variables, `.env` files up to `.git` root, and masked terminal prompts, persisting credentials to the OS keyring or encrypted vault.
 
 ---

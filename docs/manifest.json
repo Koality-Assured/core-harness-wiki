@@ -5,9 +5,9 @@
     "description": "Interactive documentation, architectural standards, tool patterns, and agent protocols for the Core Harness ecosystem.",
     "org": "Koality-Assured",
     "repo": "Koality-Assured/core-harness-wiki",
-    "branch": "feat/verification-gates-and-content-invariants",
+    "branch": "docs/workstation-onboarding-sync",
     "contentBase": ".",
-    "updated": "2026-10-13"
+    "updated": "2026-12-16"
   },
   "sections": [
     {
@@ -106,8 +106,12 @@
       "priority": "primary",
       "desc": "Operational tool patterns, CLI guides, ast-grep, QMD discovery, and Headroom.",
       "accent": "#f29254",
-      "count": 5,
+      "count": 6,
       "subsections": [
+        {
+          "id": "Setup",
+          "count": 1
+        },
         {
           "id": "Tooling",
           "count": 2
@@ -144,6 +148,38 @@
   ],
   "articles": [
     {
+      "file": "supporting/workstation-onboarding.md",
+      "slug": "supporting/workstation-onboarding",
+      "title": "Workstation Onboarding and Prerequisite Verification",
+      "section": "supporting",
+      "subsection": "Setup",
+      "severity": "high",
+      "owner": "core-harness-team",
+      "author": null,
+      "updated": "2026-12-16",
+      "reviewed": "2026-12-16",
+      "reading_time": "11 min read",
+      "tags": [
+        "supporting",
+        "onboarding",
+        "preflight",
+        "setup",
+        "uv",
+        "headroom",
+        "qmd",
+        "ast-grep"
+      ],
+      "summary": "Required and optional workstation prerequisites, isolated Headroom installation via uv, Unified Harness CLI entry points, platform gotchas, and preflight verification gates for Core Harness repositories.",
+      "related": [
+        "supporting/qmd-markdown-discovery-pattern",
+        "supporting/ast-grep-symbol-exploration-pattern",
+        "supporting/headroom-token-compression-guide",
+        "supporting/worktree-isolation-cli-tooling",
+        "supporting/cost-layer-validation-pipeline",
+        "standards/verification-gates-and-execution-tiers"
+      ]
+    },
+    {
       "file": "standards/verification-gates-and-execution-tiers.md",
       "slug": "standards/verification-gates-and-execution-tiers",
       "title": "Verification Gates & Execution Tiers Standard",
@@ -155,9 +191,19 @@
       "updated": "2026-10-13",
       "reviewed": "2026-10-13",
       "reading_time": "5 min read",
-      "tags": [],
+      "tags": [
+        "standards",
+        "verification",
+        "execution-tiers",
+        "regression-proof",
+        "governance"
+      ],
       "summary": "Normative standard defining the separation of author and judge, head-bound cryptographic regression proofs, dual execution tiers (direct vs full-assurance), and negative routing criteria.",
-      "related": []
+      "related": [
+        "standards/worktree-isolation-and-branch-lifecycle",
+        "architecture/layered-agents-and-directive-hierarchy",
+        "ai-tooling/operator-archetypes-and-discipline"
+      ]
     },
     {
       "file": "standards/agent-skill-pairing-discipline.md",
@@ -171,9 +217,17 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "2 min read",
-      "tags": [],
+      "tags": [
+        "standards",
+        "agent-pairing",
+        "operators",
+        "skills"
+      ],
       "summary": "Architectural rules governing when to map capabilities to existing Operators versus minting dedicated specialist agents, and strict isolation requirements.",
-      "related": []
+      "related": [
+        "standards/context-management-standard",
+        "ai-tooling/operator-archetypes-and-discipline"
+      ]
     },
     {
       "file": "ai-tooling/a2a-interaction-protocol.md",
@@ -187,9 +241,17 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "2 min read",
-      "tags": [],
+      "tags": [
+        "ai-tooling",
+        "a2a",
+        "protocol",
+        "multi-agent"
+      ],
       "summary": "Standardized protocol for inter-agent messaging, delegation budgets, clean-slate isolation, untrusted input boundaries, and card definitions.",
-      "related": []
+      "related": [
+        "ai-tooling/operator-archetypes-and-discipline",
+        "architecture/context-firebreaks-and-prompt-caching"
+      ]
     },
     {
       "file": "references/ai-safety-and-data-protection-boundaries.md",
@@ -203,9 +265,18 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "2 min read",
-      "tags": [],
+      "tags": [
+        "references",
+        "security",
+        "safety",
+        "pii",
+        "prompt-injection"
+      ],
       "summary": "Universal guidelines for preventing credential leaks, PII exposure, prompt injection attacks, and untrusted tool invocation.",
-      "related": []
+      "related": [
+        "architecture/layered-agents-and-directive-hierarchy",
+        "ai-tooling/a2a-interaction-protocol"
+      ]
     },
     {
       "file": "supporting/ast-grep-symbol-exploration-pattern.md",
@@ -219,9 +290,17 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "2 min read",
-      "tags": [],
+      "tags": [
+        "supporting",
+        "ast-grep",
+        "code-exploration",
+        "token-efficiency"
+      ],
       "summary": "Operational guide for using ast-grep outline and structural pattern matching to inspect code symbols without reading entire files into context.",
-      "related": []
+      "related": [
+        "standards/context-management-standard",
+        "supporting/qmd-markdown-discovery-pattern"
+      ]
     },
     {
       "file": "architecture/context-firebreaks-and-prompt-caching.md",
@@ -235,9 +314,17 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "3 min read",
-      "tags": [],
+      "tags": [
+        "architecture",
+        "context-firebreaks",
+        "prompt-caching",
+        "token-budget"
+      ],
       "summary": "Technical breakdown of context firebreak boundaries, clean-slate subagent isolation, KV-cache prefix stability, and cost reduction strategies.",
-      "related": []
+      "related": [
+        "architecture/harness-engine-overview",
+        "standards/context-management-standard"
+      ]
     },
     {
       "file": "standards/context-management-standard.md",
@@ -251,9 +338,18 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "2 min read",
-      "tags": [],
+      "tags": [
+        "standards",
+        "context-management",
+        "token-budget",
+        "ast-grep",
+        "qmd"
+      ],
       "summary": "Normative standard for token budget enforcement, sectional subtree extraction, line-bounded reads, ast-grep outline inspection, and headroom compression.",
-      "related": []
+      "related": [
+        "architecture/context-firebreaks-and-prompt-caching",
+        "supporting/ast-grep-symbol-exploration-pattern"
+      ]
     },
     {
       "file": "references/conventional-commits-specification.md",
@@ -267,9 +363,17 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "1 min read",
-      "tags": [],
+      "tags": [
+        "references",
+        "git",
+        "conventional-commits",
+        "standards"
+      ],
       "summary": "Standard commit message structure, allowable prefix types (feat, fix, docs, refactor, chore), and automated changelog compatibility.",
-      "related": []
+      "related": [
+        "standards/repository-taxonomy-and-subfolder-archetypes",
+        "references/ai-safety-and-data-protection-boundaries"
+      ]
     },
     {
       "file": "supporting/cost-layer-validation-pipeline.md",
@@ -283,9 +387,19 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "4 min read",
-      "tags": [],
+      "tags": [
+        "supporting",
+        "cost-layers",
+        "dry-run",
+        "validation-pipeline",
+        "token-metrics"
+      ],
       "summary": "Operational guide for orchestrating automated cost-layer validation sweeps, measuring token reduction ratios across AST extraction, search index retrieval, and output compression.",
-      "related": []
+      "related": [
+        "standards/cost-layer-and-context-reduction-standard",
+        "supporting/headroom-token-compression-guide",
+        "supporting/ast-grep-symbol-exploration-pattern"
+      ]
     },
     {
       "file": "standards/cost-layer-and-context-reduction-standard.md",
@@ -299,9 +413,20 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "5 min read",
-      "tags": [],
+      "tags": [
+        "standards",
+        "cost-layers",
+        "tokens",
+        "prompt-caching",
+        "ast-grep"
+      ],
       "summary": "Standardized four-layer context reduction architecture enforcing AST structural exploration, semantic markdown discovery, output compression, and prompt caching invariants.",
-      "related": []
+      "related": [
+        "architecture/context-firebreaks-and-prompt-caching",
+        "supporting/ast-grep-symbol-exploration-pattern",
+        "supporting/headroom-token-compression-guide",
+        "supporting/qmd-markdown-discovery-pattern"
+      ]
     },
     {
       "file": "architecture/harness-engine-overview.md",
@@ -315,9 +440,17 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "3 min read",
-      "tags": [],
+      "tags": [
+        "architecture",
+        "harness-core",
+        "prompt-caching",
+        "context-firebreaks"
+      ],
       "summary": "Architectural overview of the decoupled, bare-metal AI agent harness engine, covering layered AGENTS.md, context firebreaks, prompt caching boundaries, and sandboxed A2A execution.",
-      "related": []
+      "related": [
+        "architecture/context-firebreaks-and-prompt-caching",
+        "architecture/layered-agents-and-directive-hierarchy"
+      ]
     },
     {
       "file": "supporting/headroom-token-compression-guide.md",
@@ -331,9 +464,17 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "1 min read",
-      "tags": [],
+      "tags": [
+        "supporting",
+        "headroom",
+        "compression",
+        "token-budget"
+      ],
       "summary": "Using Headroom and tool output summarization to compress bulky CLI outputs, test logs, and build traces before feeding into parent context.",
-      "related": []
+      "related": [
+        "standards/context-management-standard",
+        "architecture/context-firebreaks-and-prompt-caching"
+      ]
     },
     {
       "file": "architecture/layered-agents-and-directive-hierarchy.md",
@@ -347,9 +488,17 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "2 min read",
-      "tags": [],
+      "tags": [
+        "architecture",
+        "agents-md",
+        "governance",
+        "normative-hierarchy"
+      ],
       "summary": "Normative ranking rules, directive severity levels (critical, must, should), and folder-level delta scoping for repository AGENTS.md files.",
-      "related": []
+      "related": [
+        "architecture/harness-engine-overview",
+        "standards/repository-taxonomy-and-subfolder-archetypes"
+      ]
     },
     {
       "file": "references/multi-agent-fleet-benchmarking-methodology.md",
@@ -363,9 +512,19 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "5 min read",
-      "tags": [],
+      "tags": [
+        "references",
+        "benchmarking",
+        "fleet-eval",
+        "cost-modeling",
+        "metrics"
+      ],
       "summary": "Empirical benchmarking methodology for evaluating multi-agent systems, measuring delegation contract integrity, tool utilization efficiency, retrieval accuracy, and simulated trajectory costs.",
-      "related": []
+      "related": [
+        "architecture/harness-engine-overview",
+        "standards/agent-skill-pairing-discipline",
+        "supporting/cost-layer-validation-pipeline"
+      ]
     },
     {
       "file": "architecture/multi-agent-task-routing-matrix.md",
@@ -379,9 +538,19 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "5 min read",
-      "tags": [],
+      "tags": [
+        "architecture",
+        "routing",
+        "task-matrix",
+        "dispatch",
+        "multi-agent"
+      ],
       "summary": "Architectural pattern for single-hop task-to-entrypoint resolution, intent classification, declarative area mapping, and coordinator-to-specialist dispatch boundaries in autonomous agent harnesses.",
-      "related": []
+      "related": [
+        "architecture/harness-engine-overview",
+        "architecture/layered-agents-and-directive-hierarchy",
+        "standards/agent-skill-pairing-discipline"
+      ]
     },
     {
       "file": "ai-tooling/operational-memory-and-recovery-checkpoints.md",
@@ -395,9 +564,19 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "5 min read",
-      "tags": [],
+      "tags": [
+        "ai-tooling",
+        "memory-schemas",
+        "recovery",
+        "checkpoints",
+        "troubleshooting"
+      ],
       "summary": "Operational engineering standard and markdown schema for recording agent failure modes, environment quirks, and recovery strategies in operational memory checkpoints.",
-      "related": []
+      "related": [
+        "architecture/three-tier-agent-memory-architecture",
+        "ai-tooling/operator-archetypes-and-discipline",
+        "standards/context-management-standard"
+      ]
     },
     {
       "file": "ai-tooling/operator-archetypes-and-discipline.md",
@@ -411,9 +590,17 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "2 min read",
-      "tags": [],
+      "tags": [
+        "ai-tooling",
+        "operators",
+        "archetypes",
+        "discipline"
+      ],
       "summary": "Detailed operational boundaries, responsibilities, and tool restrictions for the five canonical Operator archetypes.",
-      "related": []
+      "related": [
+        "standards/agent-skill-pairing-discipline",
+        "ai-tooling/a2a-interaction-protocol"
+      ]
     },
     {
       "file": "supporting/qmd-markdown-discovery-pattern.md",
@@ -427,9 +614,17 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "1 min read",
-      "tags": [],
+      "tags": [
+        "supporting",
+        "qmd",
+        "search",
+        "retrieval"
+      ],
       "summary": "Operational pattern for searching, discovering, and retrieving markdown knowledge chunks via QMD without context bloating.",
-      "related": []
+      "related": [
+        "supporting/ast-grep-symbol-exploration-pattern",
+        "standards/context-management-standard"
+      ]
     },
     {
       "file": "standards/repository-taxonomy-and-subfolder-archetypes.md",
@@ -443,9 +638,17 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "2 min read",
-      "tags": [],
+      "tags": [
+        "standards",
+        "repository-taxonomy",
+        "folder-archetypes",
+        "layout"
+      ],
       "summary": "Structural rules for the 12 canonical top-level areas, permitted subfolder archetypes, promotion lifecycles, and data flow invariants.",
-      "related": []
+      "related": [
+        "architecture/harness-engine-overview",
+        "architecture/layered-agents-and-directive-hierarchy"
+      ]
     },
     {
       "file": "ai-tooling/skill-authoring-and-dispatch-lifecycle.md",
@@ -459,9 +662,17 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "2 min read",
-      "tags": [],
+      "tags": [
+        "ai-tooling",
+        "skills",
+        "dispatch",
+        "skill-lifecycle"
+      ],
       "summary": "Standard structure of SKILL.md, metadata headers, helper scripts, progressive disclosure, and dispatch mapping via routing catalogs.",
-      "related": []
+      "related": [
+        "ai-tooling/operator-archetypes-and-discipline",
+        "standards/agent-skill-pairing-discipline"
+      ]
     },
     {
       "file": "architecture/three-tier-agent-memory-architecture.md",
@@ -475,9 +686,19 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "5 min read",
-      "tags": [],
+      "tags": [
+        "architecture",
+        "memory",
+        "resumption",
+        "failure-recovery",
+        "agent-state"
+      ],
       "summary": "Architectural specification of the three-tier persistent agent memory subsystem, partitioning operational learnings across user identity, specialist agent thread, and model capability dimensions.",
-      "related": []
+      "related": [
+        "architecture/harness-engine-overview",
+        "ai-tooling/operational-memory-and-recovery-checkpoints",
+        "standards/context-management-standard"
+      ]
     },
     {
       "file": "standards/worktree-isolation-and-branch-lifecycle.md",
@@ -491,9 +712,19 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "5 min read",
-      "tags": [],
+      "tags": [
+        "standards",
+        "isolation",
+        "worktrees",
+        "git",
+        "safety-gates"
+      ],
       "summary": "Normative standard governing isolated worktree environments, task-scoped disposable branches, zero-collision concurrency, and non-destructive post-merge cleanup protocols for mutating agents.",
-      "related": []
+      "related": [
+        "architecture/harness-engine-overview",
+        "supporting/worktree-isolation-cli-tooling",
+        "references/conventional-commits-specification"
+      ]
     },
     {
       "file": "supporting/worktree-isolation-cli-tooling.md",
@@ -507,14 +738,23 @@
       "updated": "2026-10-10",
       "reviewed": "2026-10-10",
       "reading_time": "5 min read",
-      "tags": [],
+      "tags": [
+        "supporting",
+        "cli",
+        "worktree",
+        "git-tooling",
+        "automation"
+      ],
       "summary": "Technical implementation guide for building and operating Git worktree management CLI tools, featuring pre-creation branch checks, PR state validation, and non-destructive post-merge archiving.",
-      "related": []
+      "related": [
+        "standards/worktree-isolation-and-branch-lifecycle",
+        "architecture/harness-engine-overview"
+      ]
     }
   ],
   "stats": {
-    "articles": 23,
-    "reviewedArticles": 23,
+    "articles": 24,
+    "reviewedArticles": 24,
     "coverage": 100,
     "contributors": 1,
     "contributorsSource": "git-authors",
@@ -522,9 +762,34 @@
   },
   "recentEvents": [
     {
-      "ts": "2026-10-13",
+      "ts": "2026-12-16",
       "who": "Distasteful",
-      "what": "feat(wiki): document verification gates standard and automate content validation invariants"
+      "what": "docs(supporting): add workstation onboarding and preflight guide"
+    },
+    {
+      "ts": "2026-10-29",
+      "who": "Distasteful",
+      "what": "Merge pull request #11 from Koality-Assured/codex/corewiki-related-rendering-20261029t152941z-5735d5f8"
+    },
+    {
+      "ts": "2026-10-29",
+      "who": "Distasteful",
+      "what": "fix(wiki): render related article metadata"
+    },
+    {
+      "ts": "2026-10-29",
+      "who": "Distasteful",
+      "what": "fix(wiki): preserve related frontmatter metadata"
+    },
+    {
+      "ts": "2026-10-29",
+      "who": "Distasteful",
+      "what": "feat(wiki): modernize documentation navigation"
+    },
+    {
+      "ts": "2026-10-14",
+      "who": "Distasteful",
+      "what": "feat(wiki): document verification gates standard and automate content validation invariants (#8)"
     },
     {
       "ts": "2026-10-12",
